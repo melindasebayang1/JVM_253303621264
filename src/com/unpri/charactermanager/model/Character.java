@@ -1,9 +1,10 @@
 
 package com.unpri.charactermanager.model;
 
+import java.util.Objects;
+
 public class Character {
 
-    // Atribut karakter
     private String name;
     private int level;
     private CharacterType type;
@@ -12,13 +13,11 @@ public class Character {
     private int mana;
 
     // Constructor pertama
-    // Level otomatis dimulai dari 1
     public Character(String name, CharacterType type) {
         this(name, 1, type);
     }
 
     // Constructor kedua
-    // Level ditentukan saat objek dibuat
     public Character(String name, int level, CharacterType type) {
         this.name = name;
         this.type = type;
@@ -42,14 +41,10 @@ public class Character {
 
     public void setLevel(int level) {
         if (level < 1) {
-            throw new IllegalArgumentException(
-                "Level harus minimal 1"
-            );
+            throw new IllegalArgumentException("Level harus minimal 1");
         }
 
         this.level = level;
-
-        // Menghitung ulang HP dan Attack
         this.hitPoints = 100 + (level - 1) * 10;
         this.attack = 10 + (level - 1) * 2;
     }
@@ -81,30 +76,51 @@ public class Character {
         this.attack = attack;
     }
 
-    // Getter Mana
+    // Getter dan Setter Mana
     public int getMana() {
         return mana;
     }
 
-    // Setter Mana dengan validasi
     public void setMana(int mana) {
         if (mana < 0) {
-            throw new IllegalArgumentException(
-                "Mana tidak boleh negatif"
-            );
+            throw new IllegalArgumentException("Mana tidak boleh negatif");
         }
 
         this.mana = mana;
     }
 
-    // Method Level Up
+    // Level Up
     public void levelUp() {
         setLevel(this.level + 1);
     }
 
-    // Memeriksa apakah karakter masih hidup
+    // Memeriksa karakter masih hidup
     public boolean isAlive() {
         return hitPoints > 0;
+    }
+
+    // Membandingkan karakter berdasarkan nama
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+
+        if (!(obj instanceof Character)) {
+            return false;
+        }
+
+        Character other = (Character) obj;
+
+        return name != null &&
+               other.name != null &&
+               name.equalsIgnoreCase(other.name);
+    }
+
+    // HashCode harus konsisten dengan equals
+    @Override
+    public int hashCode() {
+        return Objects.hash(name == null ? null : name.toLowerCase());
     }
 
     // Menampilkan informasi karakter
