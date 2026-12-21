@@ -19,10 +19,12 @@ public class Character {
 
     // Constructor kedua
     public Character(String name, int level, CharacterType type) {
-        this.name = name;
-        this.type = type;
-        this.mana = 0;
+
+        setName(name);
+        setType(type);
         setLevel(level);
+
+        this.mana = 0;
     }
 
     // Getter dan Setter Name
@@ -31,7 +33,20 @@ public class Character {
     }
 
     public void setName(String name) {
-        this.name = name;
+
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Nama karakter tidak boleh kosong."
+            );
+        }
+
+        if (name.trim().length() > 30) {
+            throw new IllegalArgumentException(
+                    "Nama karakter maksimal 30 karakter."
+            );
+        }
+
+        this.name = name.trim();
     }
 
     // Getter dan Setter Level
@@ -40,8 +55,17 @@ public class Character {
     }
 
     public void setLevel(int level) {
-        if (level < 1) {
-            throw new IllegalArgumentException("Level harus minimal 1");
+
+        if (level < 1 || level > 99) {
+            throw new IllegalArgumentException(
+                    "Level harus berada antara 1 sampai 99."
+            );
+        }
+
+        if (type == CharacterType.MAGE && level > 60) {
+            throw new IllegalArgumentException(
+                    "Karakter MAGE tidak boleh memiliki level di atas 60."
+            );
         }
 
         this.level = level;
@@ -55,6 +79,19 @@ public class Character {
     }
 
     public void setType(CharacterType type) {
+
+        if (type == null) {
+            throw new IllegalArgumentException(
+                    "Role karakter harus dipilih."
+            );
+        }
+
+        if (type == CharacterType.MAGE && level > 60) {
+            throw new IllegalArgumentException(
+                    "Karakter MAGE tidak boleh memiliki level di atas 60."
+            );
+        }
+
         this.type = type;
     }
 
@@ -82,8 +119,11 @@ public class Character {
     }
 
     public void setMana(int mana) {
+
         if (mana < 0) {
-            throw new IllegalArgumentException("Mana tidak boleh negatif");
+            throw new IllegalArgumentException(
+                    "Mana tidak boleh negatif."
+            );
         }
 
         this.mana = mana;
@@ -102,6 +142,7 @@ public class Character {
     // Membandingkan karakter berdasarkan nama
     @Override
     public boolean equals(Object obj) {
+
         if (this == obj) {
             return true;
         }
@@ -113,19 +154,22 @@ public class Character {
         Character other = (Character) obj;
 
         return name != null &&
-               other.name != null &&
-               name.equalsIgnoreCase(other.name);
+                other.name != null &&
+                name.equalsIgnoreCase(other.name);
     }
 
     // HashCode harus konsisten dengan equals
     @Override
     public int hashCode() {
-        return Objects.hash(name == null ? null : name.toLowerCase());
+        return Objects.hash(
+                name == null ? null : name.toLowerCase()
+        );
     }
 
     // Menampilkan informasi karakter
     @Override
     public String toString() {
+
         return "Character{" +
                 "name='" + name + '\'' +
                 ", level=" + level +
