@@ -145,18 +145,26 @@ public class MainWindow extends JFrame {
         legendPanel.add(legendTitle);
         legendPanel.add(Box.createVerticalStrut(20));
 
-        // Legenda dibuat otomatis berdasarkan enum
-        for (CharacterType type : CharacterType.values()) {
+       // Legenda dibuat otomatis berdasarkan enum
+// sekaligus menampilkan jumlah karakter setiap role
+for (CharacterType type : CharacterType.values()) {
 
-            JLabel roleLabel = new JLabel("●  " + type.name());
+    long jumlah = manager.getAllCharacters()
+            .stream()
+            .filter(character -> character.getType() == type)
+            .count();
 
-            roleLabel.setFont(AppTheme.NORMAL_FONT);
-            roleLabel.setForeground(AppTheme.colorFor(type));
-            roleLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+    JLabel roleLabel = new JLabel(
+            "●  " + type.name() + " (" + jumlah + ")"
+    );
 
-            legendPanel.add(roleLabel);
-            legendPanel.add(Box.createVerticalStrut(15));
-        }
+    roleLabel.setFont(AppTheme.NORMAL_FONT);
+    roleLabel.setForeground(AppTheme.colorFor(type));
+    roleLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+    legendPanel.add(roleLabel);
+    legendPanel.add(Box.createVerticalStrut(15));
+}
 
         // Mengisi ruang kosong pada panel legenda
         legendPanel.add(Box.createVerticalGlue());
