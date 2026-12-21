@@ -1,148 +1,59 @@
-# Character Manager — TP12 (Java Visual SIH-6406)
+# Character Manager — Sprint #6 (TP14)
 
-## Sprint #5 — Layout, UI Responsif & Analisis MVC
+## Form Input, Validasi & Analisis MVC
 
-**Nama:** Melinda Sabella Br Sebayang  
-**NIM:** 253303621264  
-**Mata Kuliah:** Java Visual  
-**Branch:** `sprint-5`
+Sprint 6 mengembangkan aplikasi Character Manager dengan menambahkan fitur form input karakter dan validasi data.
 
----
+### 1. Fitur yang Dikembangkan
 
-## A. Deskripsi Project
+- Form input nama karakter menggunakan JTextField.
+- Pemilihan role menggunakan JComboBox.
+- Pemilihan level menggunakan JSpinner.
+- Validasi nama kosong.
+- Validasi panjang nama maksimal 30 karakter.
+- Validasi format nama.
+- Validasi nama duplikat.
+- Validasi level karakter antara 1–99.
+- Role MAGE memiliki batas level maksimal 60.
+- Karakter baru langsung ditampilkan pada daftar kartu.
+- Statistik dan jumlah role diperbarui secara otomatis.
 
-Character Manager merupakan aplikasi desktop berbasis Java Swing untuk menampilkan dan mengelola data karakter. Pada Sprint #5, aplikasi dikembangkan dengan menerapkan Layout Manager agar tampilan lebih terstruktur dan responsif ketika ukuran jendela berubah.
+### 2. Screenshot Pengujian
 
-## B. Implementasi Layout
+#### A. Validasi Nama Kosong
 
-Aplikasi menggunakan `BorderLayout` sebagai layout utama dengan empat bagian:
+![Validasi Nama Kosong] : ![alt text](tp14-kosong.png)
 
-- **NORTH:** Header aplikasi dan informasi statistik.
-- **CENTER:** Daftar kartu karakter di dalam `JScrollPane`.
-- **EAST:** Legenda role karakter.
-- **SOUTH:** Status aplikasi dan informasi versi v0.5.
+#### B. Validasi Nama Duplikat
 
-Daftar karakter menggunakan `GridLayout` agar kartu tersusun dalam dua kolom. Legenda role menggunakan `BoxLayout.Y_AXIS` agar setiap role tersusun secara vertikal.
+![Validasi Nama Duplikat] : ![alt text](tp14-duplikat.png)
 
-## Struktur Folder Project
+#### C. Berhasil Menambahkan Karakter
 
-CharacterManager/
-│
-├── src/
-│   ├── Main.java
-│   │
-│   └── com/
-│       └── unpri/
-│           └── charactermanager/
-│               ├── model/
-│               │   ├── Character.java
-│               │   ├── CharacterType.java
-│               │   └── CharacterManager.java
-│               │
-│               └── view/
-│                   ├── AppTheme.java
-│                   └── MainWindow.java
-│
-├── screenshots/
-│   ├── tp8-sebelum.png
-│   ├── tp8-sesudah.png
-│   ├── tp10-sebelum.png
-│   ├── tp10-sesudah.png
-│   ├── tp12-awal.png
-│   ├── tp12-lebar.png
-│   └── tp12-kecil.png
-│
-├── README.md
-└── .gitignore
+![Karakter Berhasil Ditambahkan] : ![alt text](tp14-duplikat-1.png)
 
-### Penjelasan Struktur Folder
+### 3. Hasil Pengujian
 
-| Folder/File | Fungsi |
-|---|---|
-| `src/` | Menyimpan source code Java. |
-| `Main.java` | Menjalankan aplikasi. |
-| `model/` | Mengelola data karakter dan jenis role. |
-| `view/` | Mengatur tampilan aplikasi dan tema. |
-| `screenshots/` | Menyimpan bukti tampilan setiap sprint. |
-| `README.md` | Dokumentasi project. |
-| `.gitignore` | Mengabaikan file yang tidak perlu diunggah ke GitHub. |
+| No. | Pengujian | Hasil yang Diharapkan | Hasil Aktual |
+|---|---|---|---|
+| 1 | Nama kosong | Ditolak | Berhasil |
+| 2 | Nama duplikat | Ditolak | Berhasil |
+| 3 | Nama lebih dari 30 karakter | Ditolak | Berhasil |
+| 4 | Nama dengan dua spasi berurutan | Ditolak | Berhasil |
+| 5 | MAGE level 61 | Ditolak | Berhasil |
+| 6 | WARRIOR level 10 | Diterima | Berhasil |
+| 7 | Nama dengan spasi awal/akhir | Spasi dibersihkan | Berhasil |
+| 8 | Level di luar batas | Ditolak | Berhasil |
 
+### 4. Analisis MVC
 
+Pada Sprint 6, View bertanggung jawab menerima input dan memberikan pesan validasi kepada pengguna. Model bertanggung jawab menjaga aturan data karakter, seperti nama yang tidak boleh kosong, batas level, dan aturan role MAGE.
 
-## C. Wireframe Tampilan
+CharacterFormPanel berkomunikasi dengan CharacterManager untuk menambahkan karakter. Setelah data berhasil ditambahkan, MainWindow menjalankan refreshList() agar kartu karakter, statistik, dan legenda role diperbarui.
 
-```text
-+------------------------------------------------------+
-| NORTH: CHARACTER MANAGER - SPRINT #5                 |
-| Total Karakter             Rata-rata Level           |
-+--------------------------------------+---------------+
-| CENTER                               | EAST          |
-|                                      |               |
-| [Character Card] [Character Card]    | LEGENDA ROLE  |
-| [Character Card] [Character Card]    | WARRIOR       |
-| [Character Card] [Character Card]    | MAGE          |
-| [Character Card] [Character Card]    | ARCHER        |
-|                                      | HEALER        |
-|       Daftar karakter dapat di-scroll                |
-+--------------------------------------+---------------+
-| SOUTH: Status aplikasi                       v0.5    |
-+------------------------------------------------------+
-```
+### 5. Kesimpulan
 
-## D. Screenshot Pengujian
+Sprint 6 berhasil menambahkan form input karakter dan validasi pada aplikasi Character Manager. Validasi dilakukan pada View dan Model agar data yang masuk tetap sesuai aturan. Pengembangan ini menjadi dasar untuk pemisahan tanggung jawab MVC yang lebih baik pada sprint berikutnya.
 
-Simpan screenshot di folder `screenshots/` dengan nama berikut:
-
-1. `tp12-awal.png` — tampilan ukuran awal. ![alt text](tp12-awal.png) <img width="1366" height="768" alt="tp12-awal" src="https://github.com/user-attachments/assets/feb5b8e1-9315-45e3-80b4-bc672252f3d3" />
-
-2. `tp12-lebar.png` — tampilan ketika jendela diperlebar. ![alt text](tp12-lebar.png) <img width="1366" height="768" alt="tp12-lebar" src="https://github.com/user-attachments/assets/cdb3e49d-90a2-43ae-a537-73e52446ae60" />
-
-3. `tp12-kecil.png` — tampilan ketika jendela diperkecil dan scrollbar terlihat.  
-![alt text](tp12-kecil.png)
-
-![Uploading tp12-kecil.png…]()
-
-
-### Hasil Pengujian Responsif
-
-| Pengujian | Prediksi | Hasil |
-|---|---|---|
-| Ukuran awal | Kartu dan legenda terlihat | Berhasil |
-| Jendela diperlebar | Area tampilan menyesuaikan | Sesuai pengamatan |
-| Jendela diperkecil | Scrollbar membantu melihat daftar | Sesuai pengamatan |
-
-## E. Struktur Panel
-
-Panel utama menggunakan `BorderLayout`. Di dalamnya terdapat panel header, panel daftar karakter, panel legenda, dan panel status. Daftar karakter dibungkus menggunakan `JScrollPane`, sedangkan kartu karakter ditempatkan pada panel tersendiri. Struktur panel bertingkat ini membuat setiap bagian tampilan dapat diatur secara terpisah.
-
-Panel statistik menggunakan `GridLayout` agar informasi jumlah karakter dan rata-rata level tersusun rapi. `FlowLayout` tidak dipilih karena susunan statistik lebih mudah dibaca jika menggunakan pembagian area yang konsisten.
-
-## F. Analisis MVC
-
-Pada aplikasi ini, Character.java berfungsi sebagai Model
-yang menyimpan informasi karakter seperti nama, level,
-dan jenis karakter. CharacterManager.java bertugas
-mengelola kumpulan data karakter. Sementara itu,
-MainWindow.java berfungsi sebagai View yang menampilkan
-data karakter dalam bentuk kartu menggunakan komponen
-Java Swing.
-
-Pemisahan ini memudahkan pengembangan aplikasi karena
-perubahan tampilan tidak harus mengubah struktur data
-dan logika pengelolaan karakter.
-
-## G. Google Docs
-
-Dokumen analisis Sprint #5:
-https://docs.google.com/document/d/162KEu9WCX854sIXDDcUYFpqJlYcUPYGz/edit?usp=drive_link&ouid=114747620289340159408&rtpof=true&sd=true
-
-## H. Cara Menjalankan Program
-
-Jalankan perintah berikut dari folder utama project:
-
-```bash
-rm -rf out
-javac -d out src/Main.java src/com/unpri/charactermanager/model/*.java src/com/unpri/charactermanager/view/*.java
-java -cp out Main
-```
-
+## 6. Dokumentasi Google Docs
+    https://docs.google.com/document/d/1-xe8z5BgpyGrWSVrDoedPaj2UlVf7ROK/edit?usp=drive_link&ouid=114747620289340159408&rtpof=true&sd=true
