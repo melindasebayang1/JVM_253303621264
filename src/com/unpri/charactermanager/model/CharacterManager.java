@@ -5,7 +5,6 @@ import java.util.ArrayList;
 
 public class CharacterManager {
 
-    // ArrayList bersifat private agar tidak dapat diakses langsung
     private final ArrayList<Character> characters;
 
     public CharacterManager() {
@@ -14,11 +13,12 @@ public class CharacterManager {
 
     // Menambahkan karakter dan menolak nama duplikat
     public boolean addCharacter(Character character) {
+
         if (character == null) {
             return false;
         }
 
-        if (findByName(character.getName()) != null) {
+        if (isNameTaken(character.getName())) {
             return false;
         }
 
@@ -26,15 +26,28 @@ public class CharacterManager {
         return true;
     }
 
+    // Memeriksa apakah nama sudah digunakan
+    public boolean isNameTaken(String name) {
+
+        if (name == null || name.trim().isEmpty()) {
+            return false;
+        }
+
+        return findByName(name.trim()) != null;
+    }
+
     // Mencari karakter berdasarkan nama
     public Character findByName(String name) {
+
         if (name == null) {
             return null;
         }
 
+        String searchName = name.trim();
+
         for (Character character : characters) {
-            if (character.getName() != null &&
-                character.getName().equalsIgnoreCase(name)) {
+
+            if (character.getName().equalsIgnoreCase(searchName)) {
                 return character;
             }
         }
@@ -44,6 +57,7 @@ public class CharacterManager {
 
     // Menghapus karakter berdasarkan nama
     public boolean removeCharacter(String name) {
+
         Character character = findByName(name);
 
         if (character == null) {
@@ -66,6 +80,7 @@ public class CharacterManager {
 
     // Menghitung rata-rata level
     public double getAverageLevel() {
+
         if (characters.isEmpty()) {
             return 0.0;
         }
@@ -81,6 +96,7 @@ public class CharacterManager {
 
     // Mencari semua karakter berdasarkan tipe
     public ArrayList<Character> findByType(CharacterType type) {
+
         ArrayList<Character> result = new ArrayList<>();
 
         if (type == null) {
@@ -88,6 +104,7 @@ public class CharacterManager {
         }
 
         for (Character character : characters) {
+
             if (character.getType() == type) {
                 result.add(character);
             }
@@ -96,8 +113,9 @@ public class CharacterManager {
         return result;
     }
 
-    // Fitur tambahan: mencari karakter dengan level tertinggi
+    // Mencari karakter dengan level tertinggi
     public Character findStrongest() {
+
         if (characters.isEmpty()) {
             return null;
         }
@@ -105,6 +123,7 @@ public class CharacterManager {
         Character strongest = characters.get(0);
 
         for (Character character : characters) {
+
             if (character.getLevel() > strongest.getLevel()) {
                 strongest = character;
             }
