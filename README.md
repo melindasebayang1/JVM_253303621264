@@ -1,24 +1,30 @@
-
 # Character Manager — TP8 (Java Visual SIH-6406)
 
-## Informasi Tugas
-- Nama: Melinda Sabella Br Sebayang
-- NIM: 253303621264
-- Mata Kuliah: Java Visual
-- Sprint: Sprint #3 — MainWindow, Data Dinamis & Analisis MVC
+## Identitas Mahasiswa
+
+- **Nama:** Melinda Sabella Br Sebayang
+- **NIM:** 253303621264
+- **Mata Kuliah:** Java Visual
+- **Tugas:** TP8 — Character Manager Sprint #3
 
 ## Deskripsi Proyek
-Character Manager adalah aplikasi Java berbasis Swing untuk mengelola dan menampilkan data karakter. Pada Sprint #3 (TP8), aplikasi dikembangkan dengan menambahkan jendela utama (`MainWindow`), menampilkan daftar karakter secara dinamis, serta menghitung jumlah dan rata-rata level karakter.
 
-## Fitur
-1. Menambahkan data karakter melalui `CharacterManager`.
+Character Manager merupakan aplikasi desktop berbasis Java Swing yang digunakan untuk menampilkan dan mengelola data karakter. Pada Sprint #3, aplikasi dikembangkan dengan membuat tampilan utama menggunakan class `MainWindow`, menampilkan data karakter secara dinamis, serta menghitung jumlah dan rata-rata level karakter.
+
+Aplikasi ini menerapkan konsep Object-Oriented Programming (OOP) dan Model-View-Controller (MVC) agar kode program lebih terstruktur dan mudah dikembangkan.
+
+## Fitur Aplikasi
+
+1. Menampilkan daftar karakter dalam aplikasi.
 2. Menampilkan nama, tipe, dan level setiap karakter.
-3. Menampilkan total karakter.
-4. Menghitung dan menampilkan rata-rata level karakter.
-5. Menampilkan antarmuka menggunakan Java Swing.
-6. Menjalankan aplikasi melalui `SwingUtilities.invokeLater()`.
+3. Menampilkan jumlah seluruh karakter.
+4. Menghitung rata-rata level karakter secara otomatis.
+5. Menampilkan data karakter menggunakan perulangan.
+6. Menggunakan `JFrame` sebagai jendela utama aplikasi.
+7. Menjalankan aplikasi menggunakan `SwingUtilities.invokeLater()`.
 
 ## Struktur Folder
+
 ```text
 CharacterManager/
 ├── src/
@@ -38,68 +44,71 @@ CharacterManager/
 └── README.md
 ```
 
-## Karakter yang Ditampilkan
-Aplikasi menampilkan enam karakter berikut:
-- Arjuna — WARRIOR, level 2.
-- Merlin — MAGE, level 5.
-- Luna — ARCHER, level 3.
-- Aurora — HEALER, level 4.
-- Ragnar — WARRIOR, level 8.
-- Selena — MAGE, level 6.
-
-Ragnar ditambahkan sebagai karakter Warrior dengan level tinggi. Selena ditambahkan sebagai karakter Mage untuk menambah variasi karakter dan menunjukkan bahwa daftar dapat menampilkan data dari tipe yang berbeda.
-
 ## Hasil Pengujian
-Sebelum karakter Selena ditambahkan, aplikasi menampilkan lima karakter dengan rata-rata level 4,40.
 
-![Screenshot sebelum perubahan] ![alt text](tp8-sebelum.png)
+Pengujian dilakukan dengan menjalankan aplikasi dan melihat perubahan jumlah karakter serta rata-rata level.
 
-Setelah Selena ditambahkan, aplikasi menampilkan enam karakter dengan rata-rata level 4,67.
-
-![Screenshot sesudah perubahan] ![alt text](tp8-sesudah.png)
-
-
-## Alur Program dan Konsep MVC
-Program dimulai dari `Main.java`, yang membuat objek `CharacterManager` dan memasukkan data karakter. Selanjutnya, objek tersebut diberikan kepada `MainWindow` untuk ditampilkan. `MainWindow` mengambil daftar karakter melalui `getAllCharacters()` dan menggunakan perulangan untuk membuat tampilan setiap karakter, kemudian menampilkan total karakter dan rata-rata level. Dalam pembagian sederhana ini, package `model` menyimpan serta mengelola data, sedangkan package `view` bertugas menampilkan data kepada pengguna.
-
-## Cara Menjalankan Program
-Pastikan Java JDK sudah terpasang. Buka terminal pada folder proyek, kemudian jalankan:
-
-```bash
-javac -d out src/Main.java src/com/unpri/charactermanager/model/*.java src/com/unpri/charactermanager/view/*.java
-java -cp out Main
-```
-
-## Dokumentasi Analisis
-Analisis teori dan pembahasan Sprint #3 (TP8) tersedia pada Google Docs:
-
-**Link Google Docs:** 
-
-## Hasil Pengujian
+### 1. Sebelum Perubahan
 
 Sebelum karakter Selena ditambahkan, aplikasi menampilkan lima karakter dengan rata-rata level 4,40.
 
-![Screenshot sebelum perubahan](screenshots/tp8-sebelum.png)
+![Screenshot sebelum perubahan]
+![alt text](tp8-sebelum.png)
+
+### 2. Sesudah Perubahan
 
 Setelah karakter Selena ditambahkan, aplikasi menampilkan enam karakter dengan rata-rata level 4,67.
 
-![Screenshot sesudah perubahan] ![alt text](tp8-sesudah-1.png)
+![Screenshot sesudah perubahan]
+![alt text](tp8-sesudah.png)
 
-## Alur Program dan Konsep MVC
+## Data Karakter
 
-Program dimulai dari `Main.java`, yang membuat objek `CharacterManager` dan memasukkan data karakter. Selanjutnya, objek tersebut diberikan kepada `MainWindow` untuk ditampilkan. `MainWindow` mengambil daftar karakter melalui `getAllCharacters()` dan menggunakan perulangan untuk membuat tampilan setiap karakter, kemudian menampilkan total karakter dan rata-rata level. Dalam pembagian sederhana ini, package `model` menyimpan serta mengelola data, sedangkan package `view` bertugas menampilkan data kepada pengguna.
+Karakter yang digunakan dalam pengujian aplikasi:
+
+| No. | Nama | Tipe | Level |
+|---|---|---|---:|
+| 1 | Arjuna | WARRIOR | 2 |
+| 2 | Merlin | MAGE | 5 |
+| 3 | Luna | ARCHER | 3 |
+| 4 | Aurora | HEALER | 4 |
+| 5 | Ragnar | WARRIOR | 8 |
+| 6 | Selena | MAGE | 6 |
+
+Jumlah karakter: **6 karakter**
+
+Rata-rata level: **4,67**
 
 ## Cara Menjalankan Program
 
-Pastikan Java JDK sudah terpasang. Buka terminal pada folder proyek, kemudian jalankan:
+Pastikan Java JDK sudah terpasang dan terminal berada di folder utama `CharacterManager`.
+
+Jalankan perintah berikut:
 
 ```bash
 javac -d out src/Main.java src/com/unpri/charactermanager/model/*.java src/com/unpri/charactermanager/view/*.java
+```
+
+Setelah proses kompilasi berhasil, jalankan aplikasi dengan perintah:
+
+```bash
 java -cp out Main
 ```
 
-## Dokumentasi Analisis
+## Penerapan Konsep MVC
 
-Analisis teori dan pembahasan Sprint #3 (TP8) tersedia pada Google Docs:
+Aplikasi Character Manager menerapkan konsep Model-View-Controller (MVC).
 
-[Klik di sini untuk membuka Google Docs TP8] https://docs.google.com/document/d/1zr9B2JIlGhYWksL5zEZTx-Pj13r2BNqq/edit?usp=drive_link&ouid=114747620289340159408&rtpof=true&sd=true
+1. **Model:** Berisi class `Character`, `CharacterType`, dan `CharacterManager` yang bertugas menyimpan serta mengelola data karakter.
+2. **View:** Berisi class `MainWindow` yang bertugas menampilkan daftar karakter, jumlah karakter, dan rata-rata level pada jendela aplikasi.
+3. **Main:** Membuat objek karakter, memasukkan data ke dalam `CharacterManager`, dan menjalankan tampilan menggunakan `SwingUtilities.invokeLater()`.
+
+Dengan penerapan MVC, bagian pengelolaan data dan tampilan aplikasi menjadi lebih teratur serta mudah dikembangkan.
+
+## Kesimpulan
+
+Pada Sprint #3, aplikasi Character Manager berhasil dikembangkan dengan menambahkan tampilan utama menggunakan Java Swing. Data karakter ditampilkan secara dinamis menggunakan perulangan, serta aplikasi dapat menghitung jumlah dan rata-rata level karakter. Pengembangan ini juga membantu memahami penggunaan JFrame, SwingUtilities, OOP, dan konsep MVC dalam pembuatan aplikasi desktop Java.
+
+## Link Google Docs
+
+[Dokumen Analisis TP8 — Character Manager Sprint #3](https://docs.google.com/document/d/1zr9B2JIlGhYWksL5zEZTx-Pj13r2BNqq/edit?usp=drive_link)
