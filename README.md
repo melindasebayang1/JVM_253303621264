@@ -54,6 +54,8 @@ Sebelum karakter Selena ditambahkan, aplikasi menampilkan lima karakter dengan r
 
 ![Screenshot sebelum perubahan]
 ![alt text](tp8-sebelum.png)
+<img width="829" height="582" alt="tp8-sebelum (2)" src="https://github.com/user-attachments/assets/f7f1973f-f87a-4174-b236-06c4703b1c81" />
+
 
 
 
