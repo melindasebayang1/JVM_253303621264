@@ -12,10 +12,10 @@ public class Main {
 
         SwingUtilities.invokeLater(() -> {
 
-            // Membuat CharacterManager
             CharacterManager manager = new CharacterManager();
 
-            // Menambahkan karakter
+            // 8 karakter dengan level dan role bervariasi
+
             manager.addCharacter(
                     new Character("Arjuna", 2, CharacterType.WARRIOR)
             );
@@ -40,7 +40,15 @@ public class Main {
                     new Character("Selena", 6, CharacterType.MAGE)
             );
 
-            // Membuka jendela aplikasi
+            manager.addCharacter(
+                    new Character("Robin", 7, CharacterType.ARCHER)
+            );
+
+            manager.addCharacter(
+                    new Character("Seraphina", 9, CharacterType.HEALER)
+            );
+
+            // Membuka aplikasi
             MainWindow window = new MainWindow(manager);
             window.setVisible(true);
 
