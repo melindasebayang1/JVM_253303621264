@@ -26,6 +26,8 @@ karakter menggunakan method isAlive().
 ## Screenshot Output
 
 ![alt text](image.png)
+<img width="1366" height="768" alt="output" src="https://github.com/user-attachments/assets/9eb8f25e-e51f-45a0-aca0-65a9ab010c04" />
+
 
 ## Struktur Folder
 
