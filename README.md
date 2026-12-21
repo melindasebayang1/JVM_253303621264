@@ -23,14 +23,20 @@ Sprint 6 mengembangkan aplikasi Character Manager dengan menambahkan fitur form 
 #### A. Validasi Nama Kosong
 
 ![Validasi Nama Kosong] : ![alt text](tp14-kosong.png)
+<img width="1366" height="768" alt="tp14-kosong" src="https://github.com/user-attachments/assets/cd0d223c-e137-4d53-accd-6416b86ab8f8" />
+
 
 #### B. Validasi Nama Duplikat
 
 ![Validasi Nama Duplikat] : ![alt text](tp14-duplikat.png)
+<img width="1366" height="768" alt="tp14-duplikat" src="https://github.com/user-attachments/assets/a9ba8451-fb13-4b39-8707-3f33a2dacb0d" />
+
 
 #### C. Berhasil Menambahkan Karakter
 
 ![Karakter Berhasil Ditambahkan] : ![alt text](tp14-duplikat-1.png)
+<img width="1366" height="768" alt="tp14-berhasil" src="https://github.com/user-attachments/assets/60897a57-e6ac-4097-bab0-b0f9159c2f8a" />
+
 
 ### 3. Hasil Pengujian
 
