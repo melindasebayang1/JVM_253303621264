@@ -1,27 +1,27 @@
-# Character Manager — TP8 (Java Visual SIH-6406)
+# Character Manager — TP10 (Java Visual SIH-6406)
 
 ## Identitas Mahasiswa
 
 - **Nama:** Melinda Sabella Br Sebayang
 - **NIM:** 253303621264
 - **Mata Kuliah:** Java Visual
-- **Tugas:** TP8 — Character Manager Sprint #3
+- **Tugas:** TP10 — Character Manager Sprint #4
+
 
 ## Deskripsi Proyek
 
-Character Manager merupakan aplikasi desktop berbasis Java Swing yang digunakan untuk menampilkan dan mengelola data karakter. Pada Sprint #3, aplikasi dikembangkan dengan membuat tampilan utama menggunakan class `MainWindow`, menampilkan data karakter secara dinamis, serta menghitung jumlah dan rata-rata level karakter.
-
-Aplikasi ini menerapkan konsep Object-Oriented Programming (OOP) dan Model-View-Controller (MVC) agar kode program lebih terstruktur dan mudah dikembangkan.
+Character Manager merupakan aplikasi desktop berbasis Java Swing untuk menampilkan dan mengelola data karakter. Pada Sprint #4, aplikasi dikembangkan dengan menambahkan sistem tema menggunakan class `AppTheme`, pengaturan properti komponen Swing, serta penerapan konsep MVC.
 
 ## Fitur Aplikasi
 
-1. Menampilkan daftar karakter dalam aplikasi.
-2. Menampilkan nama, tipe, dan level setiap karakter.
-3. Menampilkan jumlah seluruh karakter.
-4. Menghitung rata-rata level karakter secara otomatis.
-5. Menampilkan data karakter menggunakan perulangan.
-6. Menggunakan `JFrame` sebagai jendela utama aplikasi.
-7. Menjalankan aplikasi menggunakan `SwingUtilities.invokeLater()`.
+1. Menggunakan `AppTheme.java` untuk mengatur warna, font, dan border.
+2. Menampilkan warna kartu berbeda berdasarkan role karakter.
+3. Menampilkan level minimal 5 dengan tulisan emas dan tebal.
+4. Menggunakan konstanta `HIGH_LEVEL_THRESHOLD`.
+5. Menampilkan tooltip berisi informasi HP dan ATK.
+6. Menggunakan border berbeda berdasarkan role karakter.
+7. Menggunakan `setOpaque(true)` agar warna latar kartu terlihat.
+8. Menggunakan `pack()` untuk menyesuaikan ukuran jendela.
 
 ## Struktur Folder
 
@@ -37,42 +37,52 @@ CharacterManager/
 │               │   ├── CharacterType.java
 │               │   └── CharacterManager.java
 │               └── view/
+│                   ├── AppTheme.java
 │                   └── MainWindow.java
 ├── screenshots/
-│   ├── tp8-sebelum.png
-│   └── tp8-sesudah.png
+│   ├── tp10-sebelum.png
+│   └── tp10-sesudah.png
 └── README.md
 ```
 
 ## Hasil Pengujian
 
-Pengujian dilakukan dengan menjalankan aplikasi dan melihat perubahan jumlah karakter serta rata-rata level.
+### 1. Sebelum Perubahan — MainWindow v0.3
 
-### 1. Sebelum Perubahan
-
-Sebelum karakter Selena ditambahkan, aplikasi menampilkan lima karakter dengan rata-rata level 4,40.
-
-![Screenshot sebelum perubahan]
-![alt text](tp8-sebelum.png)
-<img width="829" height="582" alt="tp8-sebelum (2)" src="https://github.com/user-attachments/assets/f7f1973f-f87a-4174-b236-06c4703b1c81" />
+Tampilan aplikasi sebelum menggunakan AppTheme.
+![alt text](tp10-sebelum.png)
 
 
+### 2. Sesudah Perubahan — MainWindow v0.4
 
+Tampilan aplikasi setelah menggunakan AppTheme, warna kartu berdasarkan role, dan highlight level tinggi.
+![alt text](tp10-sesudah.png)
 
-### 2. Sesudah Perubahan
+## Penjelasan AppTheme
 
-Setelah karakter Selena ditambahkan, aplikasi menampilkan enam karakter dengan rata-rata level 4,67.
+Warna disimpan di dalam class `AppTheme` agar pengaturan tampilan aplikasi terpusat dan mudah diubah. Warna merupakan bagian dari View, bukan bagian dari data karakter yang dikelola oleh Model. Jika warna disimpan di dalam class `Character`, Model akan bergantung pada kebutuhan tampilan dan sulit digunakan kembali pada tampilan lain. Dengan menggunakan `AppTheme`, kode `MainWindow` menjadi lebih rapi, konsisten, dan mudah dikembangkan.
 
-![Screenshot sesudah perubahan]
-![alt text](tp8-sesudah.png)
-<img width="837" height="591" alt="tp8-sesudah" src="https://github.com/user-attachments/assets/903ed8f6-fedc-437d-86f9-e54b7b5ef75a" />
+## Dua Properti Tambahan
 
+**1. Tooltip HP dan ATK**
+
+Tooltip menampilkan informasi hit point dan attack ketika pengguna mengarahkan kursor ke kartu karakter. Fitur ini membantu pengguna melihat informasi tambahan tanpa membuat tampilan kartu terlalu penuh.
+
+**2. Border berbeda berdasarkan role**
+
+Setiap role karakter memiliki warna border berbeda. Hal ini membantu pengguna mengenali jenis karakter secara visual.
+
+## Mini-Challenge
+
+Batas level tinggi disimpan dalam konstanta:
+
+`HIGH_LEVEL_THRESHOLD = 5`
+
+Karakter dengan level minimal 5 ditampilkan menggunakan tulisan berwarna emas dan tebal. Penggunaan konstanta memudahkan perubahan batas level tanpa harus mengubah banyak bagian kode.
 
 ## Data Karakter
 
-Karakter yang digunakan dalam pengujian aplikasi:
-
-| No. | Nama | Tipe | Level |
+| No. | Nama | Role | Level |
 |---|---|---|---:|
 | 1 | Arjuna | WARRIOR | 2 |
 | 2 | Merlin | MAGE | 5 |
@@ -85,36 +95,30 @@ Jumlah karakter: **6 karakter**
 
 Rata-rata level: **4,67**
 
+## Penerapan Konsep MVC
+
+
+Aplikasi menerapkan konsep Model-View-Controller. Model terdiri dari class `Character`, `CharacterType`, dan `CharacterManager` yang bertugas menyimpan serta mengelola data karakter. View terdiri dari `MainWindow` dan `AppTheme` yang bertugas mengatur tampilan aplikasi. Class `Main` membuat objek karakter, memasukkan data ke dalam manager, dan menjalankan aplikasi menggunakan `SwingUtilities.invokeLater()`.
+
 ## Cara Menjalankan Program
 
-Pastikan Java JDK sudah terpasang dan terminal berada di folder utama `CharacterManager`.
-
-Jalankan perintah berikut:
+Kompilasi program:
 
 ```bash
 javac -d out src/Main.java src/com/unpri/charactermanager/model/*.java src/com/unpri/charactermanager/view/*.java
 ```
 
-Setelah proses kompilasi berhasil, jalankan aplikasi dengan perintah:
+Jalankan program:
 
 ```bash
 java -cp out Main
 ```
 
-## Penerapan Konsep MVC
-
-Aplikasi Character Manager menerapkan konsep Model-View-Controller (MVC).
-
-1. **Model:** Berisi class `Character`, `CharacterType`, dan `CharacterManager` yang bertugas menyimpan serta mengelola data karakter.
-2. **View:** Berisi class `MainWindow` yang bertugas menampilkan daftar karakter, jumlah karakter, dan rata-rata level pada jendela aplikasi.
-3. **Main:** Membuat objek karakter, memasukkan data ke dalam `CharacterManager`, dan menjalankan tampilan menggunakan `SwingUtilities.invokeLater()`.
-
-Dengan penerapan MVC, bagian pengelolaan data dan tampilan aplikasi menjadi lebih teratur serta mudah dikembangkan.
-
 ## Kesimpulan
 
-Pada Sprint #3, aplikasi Character Manager berhasil dikembangkan dengan menambahkan tampilan utama menggunakan Java Swing. Data karakter ditampilkan secara dinamis menggunakan perulangan, serta aplikasi dapat menghitung jumlah dan rata-rata level karakter. Pengembangan ini juga membantu memahami penggunaan JFrame, SwingUtilities, OOP, dan konsep MVC dalam pembuatan aplikasi desktop Java.
+Pada Sprint #4, aplikasi Character Manager dikembangkan dengan menambahkan sistem tema, pengaturan properti komponen Swing, dan penerapan konsep MVC. Aplikasi dapat menampilkan warna kartu berdasarkan role, memberikan highlight pada karakter dengan level tinggi, serta menampilkan informasi tambahan melalui tooltip. Pengaturan tampilan dipisahkan ke dalam class `AppTheme` agar kode lebih terstruktur dan mudah dipelihara.
 
 ## Link Google Docs
 
-[Dokumen Analisis TP8 — Character Manager Sprint #3](https://docs.google.com/document/d/1zr9B2JIlGhYWksL5zEZTx-Pj13r2BNqq/edit?usp=drive_link)
+[Dokumen Analisis TP10 — Sprint #4]
+https://docs.google.com/document/d/1yIpkHNGPXMFWxlMElicoQ0A9md5oSv7X/edit?usp=sharing&ouid=114747620289340159408&rtpof=true&sd=true
