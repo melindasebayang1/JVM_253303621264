@@ -51,12 +51,16 @@ CharacterManager/
 
 Tampilan aplikasi sebelum menggunakan AppTheme.
 ![alt text](tp10-sebelum.png)
+<img width="835" height="593" alt="tp10-sebelum" src="https://github.com/user-attachments/assets/b9d1e47e-1817-455b-8890-a16b63c05cc9" />
+
 
 
 ### 2. Sesudah Perubahan — MainWindow v0.4
 
 Tampilan aplikasi setelah menggunakan AppTheme, warna kartu berdasarkan role, dan highlight level tinggi.
 ![alt text](tp10-sesudah.png)
+<img width="816" height="580" alt="tp10-sesudah" src="https://github.com/user-attachments/assets/2ec1ad99-2508-4f6c-be66-06805f197f98" />
+
 
 ## Penjelasan AppTheme
 
