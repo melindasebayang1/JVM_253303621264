@@ -1,60 +1,24 @@
 
-# Character Manager — TP5 (Java Visual SIH-6406)
+# Character Manager — TP8 (Java Visual SIH-6406)
 
-## Identitas Mahasiswa
-
+## Informasi Tugas
 - Nama: Melinda Sabella Br Sebayang
 - NIM: 253303621264
-- Mata Kuliah: Java Visual SIH-6406
+- Mata Kuliah: Java Visual
+- Sprint: Sprint #3 — MainWindow, Data Dinamis & Analisis MVC
 
-## Deskripsi Project
+## Deskripsi Proyek
+Character Manager adalah aplikasi Java berbasis Swing untuk mengelola dan menampilkan data karakter. Pada Sprint #3 (TP8), aplikasi dikembangkan dengan menambahkan jendela utama (`MainWindow`), menampilkan daftar karakter secara dinamis, serta menghitung jumlah dan rata-rata level karakter.
 
-Character Manager Sprint 2 merupakan aplikasi berbasis Java yang digunakan untuk mengelola data karakter menggunakan ArrayList.
+## Fitur
+1. Menambahkan data karakter melalui `CharacterManager`.
+2. Menampilkan nama, tipe, dan level setiap karakter.
+3. Menampilkan total karakter.
+4. Menghitung dan menampilkan rata-rata level karakter.
+5. Menampilkan antarmuka menggunakan Java Swing.
+6. Menjalankan aplikasi melalui `SwingUtilities.invokeLater()`.
 
-Pada sprint ini, aplikasi dikembangkan dengan menerapkan konsep Object-Oriented Programming (OOP), encapsulation, object reference, equals(), dan analisis data karakter.
-
-## A. Fitur Utama CharacterManager
-
-1. **addCharacter()**  
-   Menambahkan karakter baru ke dalam daftar dan menolak karakter dengan nama duplikat.
-
-2. **findByName()**  
-   Mencari karakter berdasarkan nama.
-
-3. **removeCharacter()**  
-   Menghapus karakter berdasarkan nama.
-
-4. **getTotalCharacters()**  
-   Menghitung jumlah seluruh karakter.
-
-5. **getAllCharacters()**  
-   Mengembalikan salinan ArrayList agar daftar asli tidak dapat diubah secara langsung.
-
-6. **equals()**  
-   Membandingkan dua karakter berdasarkan nama tanpa membedakan huruf besar dan kecil.
-
-## B. Mini Challenge dan Analytics
-
-1. **getAverageLevel()**  
-   Menghitung rata-rata level karakter. Jika daftar kosong, hasilnya adalah 0.
-
-2. **findByType()**  
-   Mencari semua karakter berdasarkan jenisnya, seperti WARRIOR, MAGE, ARCHER, dan HEALER.
-
-## C. Fitur Tambahan: findStrongest()
-
-Fitur tambahan yang dibuat adalah `findStrongest()`, yaitu method untuk mencari karakter dengan level tertinggi dalam daftar.
-
-Fitur ini berguna untuk mengetahui karakter yang memiliki level paling tinggi. Jika daftar karakter kosong, method akan mengembalikan null.
-
-## D. Encapsulation dan Object Reference
-
-ArrayList pada CharacterManager menggunakan akses private agar data karakter tidak dapat diakses langsung dari luar class.
-
-Method `getAllCharacters()` mengembalikan salinan ArrayList menggunakan `new ArrayList<>(characters)`. Dengan cara ini, perubahan pada daftar salinan tidak memengaruhi jumlah data pada daftar asli.
-
-## Struktur Folder Project
-
+## Struktur Folder
 ```text
 CharacterManager/
 ├── src/
@@ -62,54 +26,80 @@ CharacterManager/
 │   └── com/
 │       └── unpri/
 │           └── charactermanager/
-│               └── model/
-│                   ├── Character.java
-│                   ├── CharacterType.java
-│                   └── CharacterManager.java
+│               ├── model/
+│               │   ├── Character.java
+│               │   ├── CharacterType.java
+│               │   └── CharacterManager.java
+│               └── view/
+│                   └── MainWindow.java
 ├── screenshots/
-│   └── output-tp5.png
-├── README.md
-└── .gitignore
+│   ├── tp8-sebelum.png
+│   └── tp8-sesudah.png
+└── README.md
 ```
 
-## Screenshot Hasil Program
+## Karakter yang Ditampilkan
+Aplikasi menampilkan enam karakter berikut:
+- Arjuna — WARRIOR, level 2.
+- Merlin — MAGE, level 5.
+- Luna — ARCHER, level 3.
+- Aurora — HEALER, level 4.
+- Ragnar — WARRIOR, level 8.
+- Selena — MAGE, level 6.
 
-Screenshot hasil pengujian Character Manager Sprint 2:
+Ragnar ditambahkan sebagai karakter Warrior dengan level tinggi. Selena ditambahkan sebagai karakter Mage untuk menambah variasi karakter dan menunjukkan bahwa daftar dapat menampilkan data dari tipe yang berbeda.
 
-![alt text](output-tp5.png)
+## Hasil Pengujian
+Sebelum karakter Selena ditambahkan, aplikasi menampilkan lima karakter dengan rata-rata level 4,40.
 
-Pengujian program meliputi:
+![Screenshot sebelum perubahan] ![alt text](tp8-sebelum.png)
 
-- Menambahkan karakter.
-- Menolak nama karakter duplikat.
-- Mencari karakter berdasarkan nama.
-- Menghapus karakter.
-- Menghitung total karakter.
-- Menghitung rata-rata level.
-- Mencari karakter berdasarkan tipe.
-- Mencari karakter dengan level tertinggi.
-- Menguji salinan ArrayList.
-- Menguji perbandingan objek menggunakan equals().
-- Menguji rata-rata level ketika daftar kosong.
+Setelah Selena ditambahkan, aplikasi menampilkan enam karakter dengan rata-rata level 4,67.
+
+![Screenshot sesudah perubahan] ![alt text](tp8-sesudah.png)
+
+
+## Alur Program dan Konsep MVC
+Program dimulai dari `Main.java`, yang membuat objek `CharacterManager` dan memasukkan data karakter. Selanjutnya, objek tersebut diberikan kepada `MainWindow` untuk ditampilkan. `MainWindow` mengambil daftar karakter melalui `getAllCharacters()` dan menggunakan perulangan untuk membuat tampilan setiap karakter, kemudian menampilkan total karakter dan rata-rata level. Dalam pembagian sederhana ini, package `model` menyimpan serta mengelola data, sedangkan package `view` bertugas menampilkan data kepada pengguna.
 
 ## Cara Menjalankan Program
-
-### 1. Kompilasi
-
-```bash
-javac -d out src/Main.java src/com/unpri/charactermanager/model/*.java
-```
-
-### 2. Menjalankan Program
+Pastikan Java JDK sudah terpasang. Buka terminal pada folder proyek, kemudian jalankan:
 
 ```bash
+javac -d out src/Main.java src/com/unpri/charactermanager/model/*.java src/com/unpri/charactermanager/view/*.java
 java -cp out Main
 ```
 
-## Google Docs — Analisis Sprint 2
+## Dokumentasi Analisis
+Analisis teori dan pembahasan Sprint #3 (TP8) tersedia pada Google Docs:
 
-Link Google Docs:
+**Link Google Docs:** 
 
-[https://docs.google.com/document/d/1hF3QBQw35HsX_ydSTJa3J_FwRMvkPRTS/edit?usp=drive_link&ouid=114747620289340159408&rtpof=true&sd=true]
+## Hasil Pengujian
 
+Sebelum karakter Selena ditambahkan, aplikasi menampilkan lima karakter dengan rata-rata level 4,40.
 
+![Screenshot sebelum perubahan](screenshots/tp8-sebelum.png)
+
+Setelah karakter Selena ditambahkan, aplikasi menampilkan enam karakter dengan rata-rata level 4,67.
+
+![Screenshot sesudah perubahan] ![alt text](tp8-sesudah-1.png)
+
+## Alur Program dan Konsep MVC
+
+Program dimulai dari `Main.java`, yang membuat objek `CharacterManager` dan memasukkan data karakter. Selanjutnya, objek tersebut diberikan kepada `MainWindow` untuk ditampilkan. `MainWindow` mengambil daftar karakter melalui `getAllCharacters()` dan menggunakan perulangan untuk membuat tampilan setiap karakter, kemudian menampilkan total karakter dan rata-rata level. Dalam pembagian sederhana ini, package `model` menyimpan serta mengelola data, sedangkan package `view` bertugas menampilkan data kepada pengguna.
+
+## Cara Menjalankan Program
+
+Pastikan Java JDK sudah terpasang. Buka terminal pada folder proyek, kemudian jalankan:
+
+```bash
+javac -d out src/Main.java src/com/unpri/charactermanager/model/*.java src/com/unpri/charactermanager/view/*.java
+java -cp out Main
+```
+
+## Dokumentasi Analisis
+
+Analisis teori dan pembahasan Sprint #3 (TP8) tersedia pada Google Docs:
+
+[Klik di sini untuk membuka Google Docs TP8] https://docs.google.com/document/d/1zr9B2JIlGhYWksL5zEZTx-Pj13r2BNqq/edit?usp=drive_link&ouid=114747620289340159408&rtpof=true&sd=true
