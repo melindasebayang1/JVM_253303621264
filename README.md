@@ -55,12 +55,16 @@ Sebelum karakter Selena ditambahkan, aplikasi menampilkan lima karakter dengan r
 ![Screenshot sebelum perubahan]
 ![alt text](tp8-sebelum.png)
 
+
+
 ### 2. Sesudah Perubahan
 
 Setelah karakter Selena ditambahkan, aplikasi menampilkan enam karakter dengan rata-rata level 4,67.
 
 ![Screenshot sesudah perubahan]
 ![alt text](tp8-sesudah.png)
+<img width="837" height="591" alt="tp8-sesudah" src="https://github.com/user-attachments/assets/903ed8f6-fedc-437d-86f9-e54b7b5ef75a" />
+
 
 ## Data Karakter
 
