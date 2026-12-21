@@ -3,7 +3,7 @@
 
 ## Identitas Mahasiswa
 
-- Nama: [Nama Lengkap]
+- Nama: Melinda Sabella Br Sebayang
 - NIM: 253303621264
 - Mata Kuliah: Java Visual SIH-6406
 
