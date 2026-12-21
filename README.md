@@ -93,10 +93,15 @@ CharacterManager/
 
 Simpan screenshot di folder `screenshots/` dengan nama berikut:
 
-1. `tp12-awal.png` — tampilan ukuran awal. ![alt text](tp12-awal.png)
-2. `tp12-lebar.png` — tampilan ketika jendela diperlebar. ![alt text](tp12-lebar.png)
+1. `tp12-awal.png` — tampilan ukuran awal. ![alt text](tp12-awal.png) <img width="1366" height="768" alt="tp12-awal" src="https://github.com/user-attachments/assets/feb5b8e1-9315-45e3-80b4-bc672252f3d3" />
+
+2. `tp12-lebar.png` — tampilan ketika jendela diperlebar. ![alt text](tp12-lebar.png) <img width="1366" height="768" alt="tp12-lebar" src="https://github.com/user-attachments/assets/cdb3e49d-90a2-43ae-a537-73e52446ae60" />
+
 3. `tp12-kecil.png` — tampilan ketika jendela diperkecil dan scrollbar terlihat.  
 ![alt text](tp12-kecil.png)
+
+![Uploading tp12-kecil.png…]()
+
 
 ### Hasil Pengujian Responsif
 
