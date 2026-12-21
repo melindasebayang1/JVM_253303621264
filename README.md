@@ -1,34 +1,36 @@
-# Character Manager — TP10 (Java Visual SIH-6406)
+# Character Manager — TP12 (Java Visual SIH-6406)
 
-## Identitas Mahasiswa
+## Sprint #5 — Layout, UI Responsif & Analisis MVC
 
-- **Nama:** Melinda Sabella Br Sebayang
-- **NIM:** 253303621264
-- **Mata Kuliah:** Java Visual
-- **Tugas:** TP10 — Character Manager Sprint #4
+**Nama:** Melinda Sabella Br Sebayang  
+**NIM:** 253303621264  
+**Mata Kuliah:** Java Visual  
+**Branch:** `sprint-5`
 
+---
 
-## Deskripsi Proyek
+## A. Deskripsi Project
 
-Character Manager merupakan aplikasi desktop berbasis Java Swing untuk menampilkan dan mengelola data karakter. Pada Sprint #4, aplikasi dikembangkan dengan menambahkan sistem tema menggunakan class `AppTheme`, pengaturan properti komponen Swing, serta penerapan konsep MVC.
+Character Manager merupakan aplikasi desktop berbasis Java Swing untuk menampilkan dan mengelola data karakter. Pada Sprint #5, aplikasi dikembangkan dengan menerapkan Layout Manager agar tampilan lebih terstruktur dan responsif ketika ukuran jendela berubah.
 
-## Fitur Aplikasi
+## B. Implementasi Layout
 
-1. Menggunakan `AppTheme.java` untuk mengatur warna, font, dan border.
-2. Menampilkan warna kartu berbeda berdasarkan role karakter.
-3. Menampilkan level minimal 5 dengan tulisan emas dan tebal.
-4. Menggunakan konstanta `HIGH_LEVEL_THRESHOLD`.
-5. Menampilkan tooltip berisi informasi HP dan ATK.
-6. Menggunakan border berbeda berdasarkan role karakter.
-7. Menggunakan `setOpaque(true)` agar warna latar kartu terlihat.
-8. Menggunakan `pack()` untuk menyesuaikan ukuran jendela.
+Aplikasi menggunakan `BorderLayout` sebagai layout utama dengan empat bagian:
 
-## Struktur Folder
+- **NORTH:** Header aplikasi dan informasi statistik.
+- **CENTER:** Daftar kartu karakter di dalam `JScrollPane`.
+- **EAST:** Legenda role karakter.
+- **SOUTH:** Status aplikasi dan informasi versi v0.5.
 
-```text
+Daftar karakter menggunakan `GridLayout` agar kartu tersusun dalam dua kolom. Legenda role menggunakan `BoxLayout.Y_AXIS` agar setiap role tersusun secara vertikal.
+
+## Struktur Folder Project
+
 CharacterManager/
+│
 ├── src/
 │   ├── Main.java
+│   │
 │   └── com/
 │       └── unpri/
 │           └── charactermanager/
@@ -36,93 +38,106 @@ CharacterManager/
 │               │   ├── Character.java
 │               │   ├── CharacterType.java
 │               │   └── CharacterManager.java
+│               │
 │               └── view/
 │                   ├── AppTheme.java
 │                   └── MainWindow.java
+│
 ├── screenshots/
+│   ├── tp8-sebelum.png
+│   ├── tp8-sesudah.png
 │   ├── tp10-sebelum.png
-│   └── tp10-sesudah.png
-└── README.md
+│   ├── tp10-sesudah.png
+│   ├── tp12-awal.png
+│   ├── tp12-lebar.png
+│   └── tp12-kecil.png
+│
+├── README.md
+└── .gitignore
+
+### Penjelasan Struktur Folder
+
+| Folder/File | Fungsi |
+|---|---|
+| `src/` | Menyimpan source code Java. |
+| `Main.java` | Menjalankan aplikasi. |
+| `model/` | Mengelola data karakter dan jenis role. |
+| `view/` | Mengatur tampilan aplikasi dan tema. |
+| `screenshots/` | Menyimpan bukti tampilan setiap sprint. |
+| `README.md` | Dokumentasi project. |
+| `.gitignore` | Mengabaikan file yang tidak perlu diunggah ke GitHub. |
+
+
+
+## C. Wireframe Tampilan
+
+```text
++------------------------------------------------------+
+| NORTH: CHARACTER MANAGER - SPRINT #5                 |
+| Total Karakter             Rata-rata Level           |
++--------------------------------------+---------------+
+| CENTER                               | EAST          |
+|                                      |               |
+| [Character Card] [Character Card]    | LEGENDA ROLE  |
+| [Character Card] [Character Card]    | WARRIOR       |
+| [Character Card] [Character Card]    | MAGE          |
+| [Character Card] [Character Card]    | ARCHER        |
+|                                      | HEALER        |
+|       Daftar karakter dapat di-scroll                |
++--------------------------------------+---------------+
+| SOUTH: Status aplikasi                       v0.5    |
++------------------------------------------------------+
 ```
 
-## Hasil Pengujian
+## D. Screenshot Pengujian
 
-### 1. Sebelum Perubahan — MainWindow v0.3
+Simpan screenshot di folder `screenshots/` dengan nama berikut:
 
-Tampilan aplikasi sebelum menggunakan AppTheme.
-![alt text](tp10-sebelum.png)
-<img width="835" height="593" alt="tp10-sebelum" src="https://github.com/user-attachments/assets/b9d1e47e-1817-455b-8890-a16b63c05cc9" />
+1. `tp12-awal.png` — tampilan ukuran awal. ![alt text](tp12-awal.png)
+2. `tp12-lebar.png` — tampilan ketika jendela diperlebar. ![alt text](tp12-lebar.png)
+3. `tp12-kecil.png` — tampilan ketika jendela diperkecil dan scrollbar terlihat.  
+![alt text](tp12-kecil.png)
 
+### Hasil Pengujian Responsif
 
+| Pengujian | Prediksi | Hasil |
+|---|---|---|
+| Ukuran awal | Kartu dan legenda terlihat | Berhasil |
+| Jendela diperlebar | Area tampilan menyesuaikan | Sesuai pengamatan |
+| Jendela diperkecil | Scrollbar membantu melihat daftar | Sesuai pengamatan |
 
-### 2. Sesudah Perubahan — MainWindow v0.4
+## E. Struktur Panel
 
-Tampilan aplikasi setelah menggunakan AppTheme, warna kartu berdasarkan role, dan highlight level tinggi.
-![alt text](tp10-sesudah.png)
-<img width="816" height="580" alt="tp10-sesudah" src="https://github.com/user-attachments/assets/2ec1ad99-2508-4f6c-be66-06805f197f98" />
+Panel utama menggunakan `BorderLayout`. Di dalamnya terdapat panel header, panel daftar karakter, panel legenda, dan panel status. Daftar karakter dibungkus menggunakan `JScrollPane`, sedangkan kartu karakter ditempatkan pada panel tersendiri. Struktur panel bertingkat ini membuat setiap bagian tampilan dapat diatur secara terpisah.
 
+Panel statistik menggunakan `GridLayout` agar informasi jumlah karakter dan rata-rata level tersusun rapi. `FlowLayout` tidak dipilih karena susunan statistik lebih mudah dibaca jika menggunakan pembagian area yang konsisten.
 
-## Penjelasan AppTheme
+## F. Analisis MVC
 
-Warna disimpan di dalam class `AppTheme` agar pengaturan tampilan aplikasi terpusat dan mudah diubah. Warna merupakan bagian dari View, bukan bagian dari data karakter yang dikelola oleh Model. Jika warna disimpan di dalam class `Character`, Model akan bergantung pada kebutuhan tampilan dan sulit digunakan kembali pada tampilan lain. Dengan menggunakan `AppTheme`, kode `MainWindow` menjadi lebih rapi, konsisten, dan mudah dikembangkan.
+Pada aplikasi ini, Character.java berfungsi sebagai Model
+yang menyimpan informasi karakter seperti nama, level,
+dan jenis karakter. CharacterManager.java bertugas
+mengelola kumpulan data karakter. Sementara itu,
+MainWindow.java berfungsi sebagai View yang menampilkan
+data karakter dalam bentuk kartu menggunakan komponen
+Java Swing.
 
-## Dua Properti Tambahan
+Pemisahan ini memudahkan pengembangan aplikasi karena
+perubahan tampilan tidak harus mengubah struktur data
+dan logika pengelolaan karakter.
 
-**1. Tooltip HP dan ATK**
+## G. Google Docs
 
-Tooltip menampilkan informasi hit point dan attack ketika pengguna mengarahkan kursor ke kartu karakter. Fitur ini membantu pengguna melihat informasi tambahan tanpa membuat tampilan kartu terlalu penuh.
+Dokumen analisis Sprint #5:
+https://docs.google.com/document/d/162KEu9WCX854sIXDDcUYFpqJlYcUPYGz/edit?usp=drive_link&ouid=114747620289340159408&rtpof=true&sd=true
 
-**2. Border berbeda berdasarkan role**
+## H. Cara Menjalankan Program
 
-Setiap role karakter memiliki warna border berbeda. Hal ini membantu pengguna mengenali jenis karakter secara visual.
-
-## Mini-Challenge
-
-Batas level tinggi disimpan dalam konstanta:
-
-`HIGH_LEVEL_THRESHOLD = 5`
-
-Karakter dengan level minimal 5 ditampilkan menggunakan tulisan berwarna emas dan tebal. Penggunaan konstanta memudahkan perubahan batas level tanpa harus mengubah banyak bagian kode.
-
-## Data Karakter
-
-| No. | Nama | Role | Level |
-|---|---|---|---:|
-| 1 | Arjuna | WARRIOR | 2 |
-| 2 | Merlin | MAGE | 5 |
-| 3 | Luna | ARCHER | 3 |
-| 4 | Aurora | HEALER | 4 |
-| 5 | Ragnar | WARRIOR | 8 |
-| 6 | Selena | MAGE | 6 |
-
-Jumlah karakter: **6 karakter**
-
-Rata-rata level: **4,67**
-
-## Penerapan Konsep MVC
-
-
-Aplikasi menerapkan konsep Model-View-Controller. Model terdiri dari class `Character`, `CharacterType`, dan `CharacterManager` yang bertugas menyimpan serta mengelola data karakter. View terdiri dari `MainWindow` dan `AppTheme` yang bertugas mengatur tampilan aplikasi. Class `Main` membuat objek karakter, memasukkan data ke dalam manager, dan menjalankan aplikasi menggunakan `SwingUtilities.invokeLater()`.
-
-## Cara Menjalankan Program
-
-Kompilasi program:
+Jalankan perintah berikut dari folder utama project:
 
 ```bash
+rm -rf out
 javac -d out src/Main.java src/com/unpri/charactermanager/model/*.java src/com/unpri/charactermanager/view/*.java
-```
-
-Jalankan program:
-
-```bash
 java -cp out Main
 ```
 
-## Kesimpulan
-
-Pada Sprint #4, aplikasi Character Manager dikembangkan dengan menambahkan sistem tema, pengaturan properti komponen Swing, dan penerapan konsep MVC. Aplikasi dapat menampilkan warna kartu berdasarkan role, memberikan highlight pada karakter dengan level tinggi, serta menampilkan informasi tambahan melalui tooltip. Pengaturan tampilan dipisahkan ke dalam class `AppTheme` agar kode lebih terstruktur dan mudah dipelihara.
-
-## Link Google Docs
-
-[Dokumen Analisis TP10 — Sprint #4]
-https://docs.google.com/document/d/1yIpkHNGPXMFWxlMElicoQ0A9md5oSv7X/edit?usp=sharing&ouid=114747620289340159408&rtpof=true&sd=true
