@@ -99,8 +99,7 @@ Simpan screenshot di folder `screenshots/` dengan nama berikut:
 
 3. `tp12-kecil.png` — tampilan ketika jendela diperkecil dan scrollbar terlihat.  
 ![alt text](tp12-kecil.png)
-
-![Uploading tp12-kecil.png…]()
+<img width="733" height="512" alt="tp12-kecil" src="https://github.com/user-attachments/assets/eae18dd5-7b18-4beb-b622-e80c444417b7" />
 
 
 ### Hasil Pengujian Responsif
